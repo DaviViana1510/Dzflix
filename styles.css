@@ -1,0 +1,125 @@
+/* Estilos inspirados na Netflix */
+
+:root {
+    --netflix-black: #141414;      /* Preto escuro do background */
+    --netflix-red: #e50914;         /* Vermelho característico da Netflix */
+    --netflix-white: #ffffff;       /* Branco para textos */
+    --netflix-gray: #808080;        /* Cinza para elementos secundários */
+    --bg-color: var(--netflix-black);
+    --text-color: var(--netflix-white);
+    --hover-border: var(--netflix-white);
+}
+
+.light-mode {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --hover-border: #000000;
+}
+
+body {
+    background-color: var(--bg-color);      /* Define fundo preto escuro */
+    color: var(--text-color);                 /* Define texto em branco */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;   /* Define tipografia */
+    margin: 0;                                   /* Remove margem padrão */
+    padding: 0;                                  /* Remove padding padrão */
+    display: flex;                               /* Ativa layout flexbox */
+    justify-content: center;                     /* Centraliza horizontalmente */
+    align-items: center;                         /* Centraliza verticalmente */
+    min-height: 100vh;                           /* Altura mínima 100% da viewport */
+}
+
+main {
+    width: 100%;                    /* Largura total do container */
+    max-width: 1200px;              /* Largura máxima para telas grandes */
+    padding: 20px;                  /* Espaçamento interno */
+    text-align: center;             /* Centraliza texto */
+}
+
+header h1 {
+    font-size: 3rem;                /* Tamanho grande para o título */
+    margin-bottom: 2rem;            /* Espaço abaixo do título */
+    color: var(--text-color);    /* Cor do título branca */
+}
+
+.profiles {
+    display: flex;                  /* Layout flexbox em linha */
+    justify-content: center;        /* Centraliza perfis horizontalmente */
+    gap: 2rem;                      /* Espaço entre os perfis */
+    flex-wrap: wrap;                /* Quebra para próxima linha se necessário */
+}
+
+.profiles ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profiles ol {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.profile {
+    display: flex;                  /* Layout flexbox */
+    flex-direction: column;          /* Posiciona elementos em coluna */
+    align-items: center;            /* Centraliza elementos horizontalmente */
+    cursor: pointer;                /* Muda cursor para pointer */
+    transition: transform 0.3s ease;    /* Animação suave para transformações */
+}
+
+.profile:hover {
+    transform: scale(1.05);         /* Aumenta tamanho em 5% ao passar mouse */
+}
+
+.profile img {
+    width: 150px;                   /* Define largura da imagem */
+    height: 150px;                  /* Define altura da imagem */
+    border-radius: 50%;             /* Arredonda para criar círculo */
+    object-fit: cover;              /* Preenche sem distorcer */
+    border: 2px solid transparent;  /* Borda transparente (muda ao hover) */
+    transition: border-color 0.3s ease;     /* Animação suave para borda */
+}
+
+.profile:hover img {
+    border-color: var(--hover-border);     /* Muda borda para branco no hover */
+}
+
+.profile p {
+    margin-top: 1rem;               /* Espaço acima do nome */
+    font-size: 1.2rem;              /* Tamanho do texto do nome */
+    color: var(--text-color);    /* Cor do texto branca */
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    z-index: 1000;
+}
+
+/* Responsividade - Estilos para telas menores que 768px */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;            /* Reduz tamanho do título */
+    }
+    .profiles {
+        gap: 1rem;                  /* Reduz espaço entre perfis */
+    }
+    .profiles ol {
+        justify-content: center;    /* Centraliza os perfis horizontalmente */
+        align-items: center;        /* Centraliza os perfis verticalmente */
+    }
+    .profile img {
+        width: 120px;               /* Reduz largura da imagem */
+        height: 120px;              /* Reduz altura da imagem */
+    }
+}
